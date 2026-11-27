@@ -1,0 +1,7 @@
+# Same FPGA target and clock constraints as parallel design.
+# Analysis-only: no board-specific pin mapping.
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE115F29C7
+set_global_assignment -name TOP_LEVEL_ENTITY sequential_matrix4_fpga
+set_global_assignment -name VERILOG_FILE ../rtl/sequential_matrix4_fpga.v
+set_global_assignment -name SDC_FILE ../quartus/timing.sdc
