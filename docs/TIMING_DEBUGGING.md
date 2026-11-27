@@ -1,6 +1,6 @@
 # Timing debugging notes
 
-These notes describe the actual iterations reported by Quartus Prime Lite 25.1 for the Cyclone IV E EP4CE115F29C7, using a 10 ns clock and example 2 ns I/O delays. The figures are static-timing results, not measurements on a board.
+These notes describe the actual iterations reported by Quartus Prime Lite 25.1 for the Cyclone IV E EP4CE115F29C7, using a 10 ns clock and example 2 ns I/O delays. 
 
 ## Parallel accelerator
 
@@ -10,7 +10,7 @@ These notes describe the actual iterations reported by Quartus Prime Lite 25.1 f
 | Stage 5B | Registered result readback | -0.447 ns | 1,440 | 969 |
 | Stage 5C | Registered/pipelined A and B inputs | +0.549 ns | 1,530 | 1,033 |
 
-The original worst path ran from a PE accumulator register through the indexed result selector to the read_data output. Registering readback cut this problem substantially but added one read cycle. The new worst path began at the controller step register and ended at a PE accumulator. Registering the scheduled operands ahead of each compute step (including stalls) fixed that internal path. The final restricted Fmax was 105.81 MHz, with +0.384 ns hold slack and zero total negative setup slack.
+The original worst path ran from a PE accumulator register through the indexed result selector to the read_data output. Registering the readback cut this problem mostly but added one read cycle. The new worst path began at the controller step register and ended at a PE accumulator. Registering the scheduled operands ahead of each compute step (including stalls) fixed that internal path. The final restricted Fmax was 105.81 MHz, with +0.384 ns hold slack and zero total negative setup slack.
 
 [Original failure](../evidence/parallel/Stage5_critical_path.png) · [Stage 5B critical path](../evidence/parallel/Stage5B_critical_path.png) · [Final passing setup](../evidence/parallel/Stage5C_setup_pass.png)
 
