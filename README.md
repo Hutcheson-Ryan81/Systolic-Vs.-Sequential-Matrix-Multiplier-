@@ -1,4 +1,4 @@
-# 4x4 Matrix Multiplier (SystemVerilog)
+# Systolic Array vs. Sequential Matrix Multiplier
 
 I built this project to get more experience with RTL design and to compare two approaches to matrix multiplication. I started with a multiply-accumulate (MAC) processing element, connected four into a row, and then built a 4x4 systolic array with 16 processing elements. I added a controller to load the matrices, schedule operands and indicate when computation was finished.
 
@@ -40,16 +40,16 @@ For the sequential design, setup slack started at -3.923 ns. Its result-memory r
 
 These changes showed me why correct simulation results do not guarantee that a circuit can run at a given clock speed. Register placement and memory mapping can make a substantial difference.
 
-See the [timing debugging notes](docs/TIMING_DEBUGGING.md) and the [timing screenshots](evidence/README.md) for the detailed failures and fixes.
+See the [timing debugging notes](docs/TIMING_DEBUGGING.md) and the [timing screenshots](EDA_Simulation_Evidence/README.md) for the detailed failures and fixes.
 
-## Code and evidence
+## Source code and test results
 
-- [Parallel RTL](implementations/parallel/rtl/systolic_accelerator4_fpga.v) and [testbench](implementations/parallel/tb/tb_synthesis_top.sv)
-- [Sequential RTL](implementations/sequential/rtl/sequential_matrix4_fpga.v) and [testbench](implementations/sequential/tb/tb_sequential_matrix4_fpga.sv)
+- [Systolic array RTL](RTL_Designs_and_FPGA_Projects/Systolic_Array_Matrix_Multiplier/rtl/systolic_accelerator4_fpga.v) and [testbench](RTL_Designs_and_FPGA_Projects/Systolic_Array_Matrix_Multiplier/tb/tb_synthesis_top.sv)
+- [Sequential multiplier RTL](RTL_Designs_and_FPGA_Projects/Sequential_Matrix_Multiplier/rtl/sequential_matrix4_fpga.v) and [testbench](RTL_Designs_and_FPGA_Projects/Sequential_Matrix_Multiplier/tb/tb_sequential_matrix4_fpga.sv)
 - [Quartus and Yosys setup instructions](docs/REPRODUCING_RESULTS.md)
 - [Technical report](docs/Matrix_Accelerator_Technical_Report.pdf) and [project overview](docs/Project_Overview_and_Reflection.pdf)
-- [Parallel test pass](evidence/simulation/parallel_stage5C_vcs_pass.png) and [sequential test pass](evidence/simulation/sequential_stage6C_vcs_pass.png)
-- [Parallel setup pass](evidence/parallel/Stage5C_setup_pass.png) and [sequential setup pass](evidence/sequential/Stage6C_setup_pass.png)
+- [Systolic simulation pass](EDA_Simulation_Evidence/VCS_Simulation_Evidence/Systolic_Pipelined_Inputs_vcs_pass.png) and [sequential simulation pass](EDA_Simulation_Evidence/VCS_Simulation_Evidence/Sequential_Prefetched_Operands_vcs_pass.png)
+- [Systolic setup timing pass](EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Pipelined_Inputs_setup_pass.png) and [sequential setup pass](EDA_Simulation_Evidence/Sequential_Multiplier_Timing_Evidence/Sequential_Prefetched_Operands_setup_pass.png)
 
 The source and timing results here represent simulation, synthesis, and post-fit static timing analysis. I have not tested either design on a physical FPGA board.
 

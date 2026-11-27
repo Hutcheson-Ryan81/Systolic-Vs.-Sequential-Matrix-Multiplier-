@@ -1,4 +1,4 @@
-Metric,Parallel Stage 5C,Sequential Stage 6C
+Metric,Systolic Array Matrix Multiplier,Sequential Matrix Multiplier
 MAC units,16,1
 Active compute cycles,10,64
 Logic elements,1530,499
