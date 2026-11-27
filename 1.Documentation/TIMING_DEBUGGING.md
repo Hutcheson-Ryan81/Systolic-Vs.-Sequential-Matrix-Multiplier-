@@ -12,7 +12,7 @@ These notes describe the actual iterations reported by Quartus Prime Lite 25.1 f
 
 The original worst path ran from a PE accumulator register through the indexed result selector to the read_data output. Registering the readback cut this problem mostly but added one read cycle. The new worst path began at the controller step register and ended at a PE accumulator. Registering the scheduled operands ahead of each compute step (including stalls) fixed that internal path. The final restricted Fmax was 105.81 MHz, with +0.384 ns hold slack and zero total negative setup slack.
 
-[Original failure](../EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Original_critical_path.png) · [Registered-readback critical path](../EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Registered_Readback_critical_path.png) · [Final passing setup](../EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Pipelined_Inputs_setup_pass.png)
+[Original failure](../3.EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Original_critical_path.png) · [Registered-readback critical path](../3.EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Registered_Readback_critical_path.png) · [Final passing setup](../3.EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Pipelined_Inputs_setup_pass.png)
 
 ## Sequential Matrix Multiplier
 
@@ -24,7 +24,7 @@ The original worst path ran from a PE accumulator register through the indexed r
 
 The initial worst path ran from inferred result RAM to the external read_data pin. An extra readback register improved that path, but the next worst path involved the A-matrix RAM feeding the arithmetic and result-memory write circuitry. Registering prefetched A/B operands before multiplication separated those operations across cycles, preserving 64 active compute cycles. The final restricted Fmax was 103.87 MHz, with +0.384 ns hold slack and zero total negative setup slack.
 
-[Original failure](../EDA_Simulation_Evidence/Sequential_Multiplier_Timing_Evidence/Sequential_Original_critical_path.png) · [Registered-readback critical path](../EDA_Simulation_Evidence/Sequential_Multiplier_Timing_Evidence/Sequential_Registered_Readback_critical_path.png) · [Final passing setup](../EDA_Simulation_Evidence/Sequential_Multiplier_Timing_Evidence/Sequential_Prefetched_Operands_setup_pass.png)
+[Original failure](../3.EDA_Simulation_Evidence/Sequential_Multiplier_Timing_Evidence/Sequential_Original_critical_path.png) · [Registered-readback critical path](../3.EDA_Simulation_Evidence/Sequential_Multiplier_Timing_Evidence/Sequential_Registered_Readback_critical_path.png) · [Final passing setup](../3.EDA_Simulation_Evidence/Sequential_Multiplier_Timing_Evidence/Sequential_Prefetched_Operands_setup_pass.png)
 
 ## Outcome
 

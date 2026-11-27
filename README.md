@@ -40,16 +40,16 @@ For the sequential design, setup slack started at -3.923 ns. Its result-memory r
 
 These changes showed me why correct simulation results do not guarantee that a circuit can run at a given clock speed. Register placement and memory mapping can make a substantial difference.
 
-See the [timing debugging notes](docs/TIMING_DEBUGGING.md) and the [timing screenshots](EDA_Simulation_Evidence/README.md) for the detailed failures and fixes.
+See the [timing debugging notes](1.Documentation/TIMING_DEBUGGING.md) and the [timing screenshots](3.EDA_Simulation_Evidence/README.md) for the detailed failures and fixes.
 
 ## Source code and test results
 
-- [Systolic array RTL](RTL_Designs_and_FPGA_Projects/Systolic_Array_Matrix_Multiplier/rtl/systolic_accelerator4_fpga.v) and [testbench](RTL_Designs_and_FPGA_Projects/Systolic_Array_Matrix_Multiplier/tb/tb_synthesis_top.sv)
-- [Sequential multiplier RTL](RTL_Designs_and_FPGA_Projects/Sequential_Matrix_Multiplier/rtl/sequential_matrix4_fpga.v) and [testbench](RTL_Designs_and_FPGA_Projects/Sequential_Matrix_Multiplier/tb/tb_sequential_matrix4_fpga.sv)
-- [Quartus and Yosys setup instructions](docs/REPRODUCING_RESULTS.md)
-- [Technical report](docs/Matrix_Accelerator_Technical_Report.pdf) and [project overview](docs/Project_Overview_and_Reflection.pdf)
-- [Systolic simulation pass](EDA_Simulation_Evidence/VCS_Simulation_Evidence/Systolic_Pipelined_Inputs_vcs_pass.png) and [sequential simulation pass](EDA_Simulation_Evidence/VCS_Simulation_Evidence/Sequential_Prefetched_Operands_vcs_pass.png)
-- [Systolic setup timing pass](EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Pipelined_Inputs_setup_pass.png) and [sequential setup pass](EDA_Simulation_Evidence/Sequential_Multiplier_Timing_Evidence/Sequential_Prefetched_Operands_setup_pass.png)
+- [Systolic array RTL](2.RTL_Designs_and_FPGA_Projects/Systolic_Array_Matrix_Multiplier/rtl/systolic_accelerator4_fpga.v) and [testbench](2.RTL_Designs_and_FPGA_Projects/Systolic_Array_Matrix_Multiplier/tb/tb_synthesis_top.sv)
+- [Sequential multiplier RTL](2.RTL_Designs_and_FPGA_Projects/Sequential_Matrix_Multiplier/rtl/sequential_matrix4_fpga.v) and [testbench](2.RTL_Designs_and_FPGA_Projects/Sequential_Matrix_Multiplier/tb/tb_sequential_matrix4_fpga.sv)
+- [Quartus and Yosys setup instructions](1.Documentation/REPRODUCING_RESULTS.md)
+- [Technical report](1.Documentation/Matrix_Accelerator_Technical_Report.pdf) and [project overview](1.Documentation/Project_Overview_and_Reflection.pdf)
+- [Systolic simulation pass](3.EDA_Simulation_Evidence/VCS_Simulation_Evidence/Systolic_Pipelined_Inputs_vcs_pass.png) and [sequential simulation pass](3.EDA_Simulation_Evidence/VCS_Simulation_Evidence/Sequential_Prefetched_Operands_vcs_pass.png)
+- [Systolic setup timing pass](3.EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Pipelined_Inputs_setup_pass.png) and [sequential setup pass](3.EDA_Simulation_Evidence/Sequential_Multiplier_Timing_Evidence/Sequential_Prefetched_Operands_setup_pass.png)
 
 The source and timing results here represent simulation, synthesis, and post-fit static timing analysis. I have not tested either design on a physical FPGA board.
 
