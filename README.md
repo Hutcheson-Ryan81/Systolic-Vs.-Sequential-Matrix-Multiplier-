@@ -1,41 +1,58 @@
-# Screenshot Evidence Index
+# 4x4 Matrix Multiplier (SystemVerilog)
 
-These PNG files are **copies of screenshots submitted during development**, not generated timing reports. The project uses the numbers visible in those screenshots; the original full Quartus compilation database and full VCS/Yosys log files are not part of this package.
+I built this project to get more experience with RTL design and to compare two approaches to matrix multiplication. I started with a multiply-accumulate (MAC) processing element, connected four into a row, and then built a 4x4 systolic array with 16 processing elements. I added a controller to load the matrices, schedule operands and indicate when computation was finished.
 
-## Functional simulation
-- `simulation/parallel_stage4_13_matrix_tests.png` — controller-driven 4x4 accelerator, 13 matrix test groups and control checks passed
-- `simulation/parallel_stage5B_vcs_pass.png` — registered readback tests passed
-- `simulation/parallel_stage5C_vcs_pass.png` — final pipelined-input parallel RTL passed
-- `simulation/sequential_stage6_vcs_pass.png` — original sequential baseline passed
-- `simulation/sequential_stage6B_vcs_pass.png` — two-stage readback tests passed
-- `simulation/sequential_stage6C_vcs_pass.png` — final prefetched-operand sequential RTL passed
+I also built a sequential version that uses one MAC unit to perform the same calculations. Both designs support signed 8-bit inputs and produce signed 32-bit results.
 
-## Parallel implementation
-- `parallel/Stage5_quartus_resources.png` — original FPGA resource summary
-- `parallel/Stage5_setup_failure.png` — -2.670 ns setup slack
-- `parallel/Stage5_critical_path.png` — accumulator to `read_data` pin
-- `parallel/Stage5B_setup_failure.png` — -0.447 ns setup slack
-- `parallel/Stage5B_critical_path.png` — `step` register to PE accumulator
-- `parallel/Stage5C_quartus_resources.png` — 1,530 LEs, 1,033 registers, 16 multiplier elements
-- `parallel/Stage5C_setup_pass.png` — +0.549 ns setup slack
-- `parallel/Stage5C_hold_pass.png` — +0.384 ns hold slack
-- `parallel/Stage5C_restricted_fmax.png` — 105.81 MHz restricted Fmax
+## Design and testing
 
-## Sequential implementation
-- `sequential/Stage6_quartus_resources.png` — original FPGA resource summary
-- `sequential/Stage6_setup_failure.png` — -3.923 ns setup slack
-- `sequential/Stage6_critical_path.png` — inferred result RAM to output pin
-- `sequential/Stage6B_quartus_resources.png` — after two-stage readback
-- `sequential/Stage6B_setup_failure.png` — -3.135 ns setup slack
-- `sequential/Stage6B_critical_path.png` — inferred A RAM to write-data path
-- `sequential/Stage6C_quartus_resources.png` — 499 LEs, 364 registers, one multiplier element
-- `sequential/Stage6C_setup_pass.png` — +0.373 ns setup slack
-- `sequential/Stage6C_hold_pass.png` — +0.384 ns hold slack
-- `sequential/Stage6C_restricted_fmax.png` — 103.87 MHz restricted Fmax
-- `sequential/Stage6C_critical_path.png` — controller `state.COMPUTE` to `busy`
+The systolic design passes A values across the rows and B values down the columns. Each PE accumulates its own output. The sequential design works through the 64 products one at a time, reusing the same multiplier and accumulator.
 
-## Yosys screenshots
-- `yosys/` — portions of generic cell statistics displayed during synthesis (20,582 parallel; 3,996 sequential)
+I checked the results using SystemVerilog testbenches in EDA Playground with Synopsys VCS. The tests compared all 16 outputs against a software calculation and included signed values, random matrices, stalls, and resets. The final versions passed these tests.
 
-## Evidence scope
-The source packages and submitted screenshots are included. Full raw VCS stdout logs, complete Yosys `synthesis.log` outputs, exported Quartus Timing Analyzer reports, and physical board measurements are not part of this portfolio.
+I synthesized both designs with Yosys and Quartus Prime Lite 25.1 for a Cyclone IV E FPGA (EP4CE115F29C7).
+
+## Results
+
+The final Quartus results below use the same 100 MHz clock constraint and example external I/O delays.
+
+| Measurement | Systolic array | Sequential |
+|---|---:|---:|
+| MAC units | 16 | 1 |
+| Active compute cycles | 10 | 64 |
+| Logic elements | 1,530 | 499 |
+| Registers | 1,033 | 364 |
+| Embedded multiplier elements | 16 | 1 |
+| Dedicated memory bits | 0 | 512 |
+| Restricted Fmax | 105.81 MHz | 103.87 MHz |
+| Worst setup slack | +0.549 ns | +0.373 ns |
+| Worst hold slack (slow 85°C) | +0.384 ns | +0.384 ns |
+
+At an equal 100 MHz clock, this works out to 100 ns of active compute time for the systolic array and 640 ns for the sequential unit. The systolic version uses 6.4 times fewer compute cycles, but needs more hardware. These figures exclude input loading and output readback; they are not measured end-to-end throughput or physical board timings.
+
+## Timing problems and changes
+
+Both initial versions passed simulation but failed the 100 MHz setup requirement in Quartus. This turned into the most useful part of the project.
+
+For the parallel design, the original worst-case setup slack was -2.670 ns. The slow path went from a PE accumulator through the result selector to an external output. Registering the result output improved slack to -0.447 ns. The new critical path then ran from the controller's step counter into a PE accumulator. By registering the A and B inputs one step ahead, I got the final setup slack to +0.549 ns.
+
+For the sequential design, setup slack started at -3.923 ns. Its result-memory read path was too slow. Adding a readback stage improved it to -3.135 ns, but then the path from input memory to the computation became critical. Prefetching A and B into registers before the MAC brought the final slack to +0.373 ns.
+
+These changes showed me why correct simulation results do not guarantee that a circuit can run at a given clock speed. Register placement and memory mapping can make a substantial difference.
+
+See the [timing debugging notes](docs/TIMING_DEBUGGING.md) and the [timing screenshots](evidence/README.md) for the detailed failures and fixes.
+
+## Code and evidence
+
+- [Parallel RTL](implementations/parallel/rtl/systolic_accelerator4_fpga.v) and [testbench](implementations/parallel/tb/tb_synthesis_top.sv)
+- [Sequential RTL](implementations/sequential/rtl/sequential_matrix4_fpga.v) and [testbench](implementations/sequential/tb/tb_sequential_matrix4_fpga.sv)
+- [Quartus and Yosys setup instructions](docs/REPRODUCING_RESULTS.md)
+- [Technical report](docs/Matrix_Accelerator_Technical_Report.pdf) and [project overview](docs/Project_Overview_and_Reflection.pdf)
+- [Parallel test pass](evidence/simulation/parallel_stage5C_vcs_pass.png) and [sequential test pass](evidence/simulation/sequential_stage6C_vcs_pass.png)
+- [Parallel setup pass](evidence/parallel/Stage5C_setup_pass.png) and [sequential setup pass](evidence/sequential/Stage6C_setup_pass.png)
+
+The source and timing results here represent simulation, synthesis, and post-fit static timing analysis. I have not tested either design on a physical FPGA board.
+
+## Technology and AI use
+
+I worked with the RTL and personally ran and checked the VCS simulations, Yosys synthesis, Quartus compilations, and timing reports. AI assisted with some code examples, debugging suggestions, and preparing the final documentation. I reviewed the results and carried out the reported tool runs myself.

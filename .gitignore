@@ -1,0 +1,11 @@
+*.qdb
+*.qws
+*.rpt
+*.sof
+*.pof
+*.vcd
+*.wlf
+*.log
+output_files/
+db/
+incremental_db/

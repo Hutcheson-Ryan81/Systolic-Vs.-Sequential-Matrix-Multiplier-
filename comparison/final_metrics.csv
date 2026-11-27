@@ -1,0 +1,10 @@
+Metric,Parallel Stage 5C,Sequential Stage 6C
+MAC units,16,1
+Active compute cycles,10,64
+Logic elements,1530,499
+Registers,1033,364
+Embedded multiplier 9-bit elements,16,1
+Dedicated memory bits,0,512
+Restricted Fmax MHz,105.81,103.87
+Worst setup slack ns,0.549,0.373
+Worst hold slack ns,0.384,0.384
