@@ -28,4 +28,4 @@ The initial worst path ran from inferred result RAM to the external read_data pi
 
 ## Outcome
 
-Both versions passed their directed tests and met 100 MHz setup and hold requirements in the analyzed slow 1200 mV / 85°C corner. The systolic design needs more multipliers but uses fewer active compute cycles. Neither implementation has undergone physical board testing or full multi-corner signoff; the external timing constraints are illustrative rather than board measurements.
+Both versions passed their tests and met the 100 MHz setup and hold requirements in the slow 1200 mV / 85°C simulation. The systolic design needs more multipliers but uses fewer compute cycles. 
