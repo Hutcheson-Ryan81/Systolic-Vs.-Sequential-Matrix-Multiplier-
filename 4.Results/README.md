@@ -1,6 +1,6 @@
-# Timing debugging notes
+# How I met the 100 MHz target
 
-These notes describe the actual iterations reported by Quartus Prime Lite 25.1 for the Cyclone IV E EP4CE115F29C7, using a 10 ns clock and example 2 ns I/O delays. 
+I used Quartus Prime Lite 25.1 with the Cyclone IV E EP4CE115F29C7. For each run, I used a 10 ns clock and example I/O delays of 0 ns minimum and 2 ns maximum.
 
 ## Systolic Array Matrix Multiplier
 
@@ -10,7 +10,7 @@ These notes describe the actual iterations reported by Quartus Prime Lite 25.1 f
 | Systolic: registered readback | Registered result readback | -0.447 ns | 1,440 | 969 |
 | Systolic: pipelined inputs (final) | Registered/pipelined A and B inputs | +0.549 ns | 1,530 | 1,033 |
 
-The original worst path ran from a PE accumulator register through the indexed result selector to the read_data output. Registering the readback cut this problem mostly but added one read cycle. The new worst path began at the controller step register and ended at a PE accumulator. Registering the scheduled operands ahead of each compute step (including stalls) fixed that internal path. The final restricted Fmax was 105.81 MHz, with +0.384 ns hold slack and zero total negative setup slack.
+I traced the first delay from an accumulator through the result selector to read_data. Registering the output added a read cycle and brought the setup violation down to 0.447 ns. I then traced the delay from the step counter to the accumulators. I loaded the next inputs one step early and held them steady during stalls. The final restricted Fmax was 105.81 MHz.
 
 [Original failure](Systolic/Systolic_Original_critical_path.png) · [Registered-readback critical path](Systolic/Systolic_Registered_Readback_critical_path.png) · [Final passing setup](Systolic/Systolic_Pipelined_Inputs_setup_pass.png)
 
@@ -22,13 +22,13 @@ The original worst path ran from a PE accumulator register through the indexed r
 | Sequential: registered readback | Added a second readback register | -3.135 ns | 368 | 262 |
 | Sequential: prefetched operands (final) | Prefetched A and B before the MAC | +0.373 ns | 499 | 364 |
 
-The initial worst path ran from inferred result RAM to the external read_data pin. An extra readback register improved that path, but the next worst path involved the A-matrix RAM feeding the arithmetic and result-memory write circuitry. Registering prefetched A/B operands before multiplication separated those operations across cycles, preserving 64 active compute cycles. The final restricted Fmax was 103.87 MHz, with +0.384 ns hold slack and zero total negative setup slack.
+I added a second register on the way from result memory to read_data. That shortened the readback path, but now reading A, doing the arithmetic and writing the result took too long. I prefetched both operands into registers so the MAC could use them on the next cycle. The calculation still took 64 active cycles. The final restricted Fmax was 103.87 MHz.
 
 [Original failure](Sequential/Sequential_Original_critical_path.png) · [Registered-readback critical path](Sequential/Sequential_Registered_Readback_critical_path.png) · [Final passing setup](Sequential/Sequential_Prefetched_Operands_setup_pass.png)
 
 ## Outcome
 
-Both versions passed their directed tests and met 100 MHz setup and hold requirements in the analyzed slow 1200 mV / 85°C corner. The systolic design needs more multipliers but uses fewer active compute cycles. Neither implementation has undergone physical board testing or full multi-corner signoff; the external timing constraints are illustrative rather than board measurements.
+Both final designs met setup and hold at the slow 1,200 mV, 85°C corner, with +0.384 ns hold slack and zero total negative setup slack. I haven't checked every timing corner or tested on a board.
 
 
 ## Supporting evidence

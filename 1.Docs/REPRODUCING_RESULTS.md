@@ -1,6 +1,6 @@
-# Reproducing the matrix multiplier results
+# How I tested the matrix multipliers
 
-Start in `2.Sequential` or `3.Systolic`. Each contains one Verilog design and its SystemVerilog testbench.
+I used the same procedure for [the sequential multiplier](../2.Sequential/) and [the systolic array](../3.Systolic/). Each folder contains the Verilog design and its SystemVerilog testbench.
 
 ## Functional simulation
 
@@ -15,6 +15,6 @@ Run `yosys -l yosys/synthesis.log -s yosys/run_yosys.ys` from the chosen design 
 
 ## Quartus
 
-For Quartus Prime Lite 25.1, open the `.qpf` in the implementation's `quartus/` folder, compile, and inspect the Timing Analyzer setup, hold, and Fmax reports. This project uses the Cyclone IV E EP4CE115F29C7. The `.sdc` files assume a 10 ns clock with example I/O delays, with no board-specific pin assignments.
+I used Quartus Prime Lite 25.1 with the Cyclone IV E EP4CE115F29C7. Open the .qpf in the design’s quartus folder, compile and check setup, hold and restricted Fmax in the Timing Analyzer.
 
-Quartus Fmax, resource counts and timing can vary with version, compilation settings, and FPGA target. The included screenshots show the reported results. Full Quartus project build databases and raw VCS stdout logs are not included due to length.
+I used a 10 ns clock and example I/O delays. I haven't assigned pins for a specific board. The [screenshots](../4.Results/) show my original runs. Results can vary with the Quartus version and fitter settings. I kept screenshots in place of full build databases and raw simulation logs.
