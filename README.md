@@ -10,7 +10,7 @@ The systolic design passes A values across the rows and B values down the column
 
 I checked the results using SystemVerilog testbenches in EDA Playground with Synopsys VCS. The tests compared all 16 outputs against a software calculation and included signed values, random matrices, stalls, and resets. The final versions passed these tests.
 
-I synthesized both designs with Yosys and Quartus Prime Lite 25.1 for a Cyclone IV E FPGA (EP4CE115F29C7).
+I synthesized both designs with Yosys and Quartus Prime Lite 25.1 for a Cyclone IV E FPGA.
 
 ## Results
 
