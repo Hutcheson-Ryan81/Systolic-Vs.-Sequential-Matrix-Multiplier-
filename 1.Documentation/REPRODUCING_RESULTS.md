@@ -4,7 +4,7 @@ For the final systolic-array design, use the RTL in `2.RTL_Designs_and_FPGA_Proj
 
 For the final sequential matrix multiplier, use `2.RTL_Designs_and_FPGA_Projects/Sequential_Matrix_Multiplier/rtl/` and `2.RTL_Designs_and_FPGA_Projects/Sequential_Matrix_Multiplier/tb/` with the same simulator and language. The successful final testbench message is `[TB] ALL PREFETCHED-OPERAND SEQUENTIAL TESTS PASSED`.
 
-For Yosys, first run 'yosys -V' and then paste in `yosys -l yosys/synthesis.log -s yosys/run_yosys.ys` from the directory in OSS CAD Suite. Check the `check` and `stat` sections of the synthesis log; Yosys is a synthesis tool, not a simulator.
+For Yosys, first run 'yosys -V' and then paste in `yosys -l yosys/synthesis.log -s yosys/run_yosys.ys` from the directory in OSS CAD Suite. Check the `check` and `stat` sections of the synthesis log.
 
 For Quartus Prime Lite 25.1, open the `.qpf` in the implementation's `quartus/` folder, compile, and inspect the Timing Analyzer setup, hold, and Fmax reports. This project uses the Cyclone IV E EP4CE115F29C7. 
 
