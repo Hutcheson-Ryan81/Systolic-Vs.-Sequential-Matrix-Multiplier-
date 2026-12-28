@@ -1,5 +1,5 @@
-# Run from implementations/sequential
-read_verilog -sv rtl/sequential_matrix4_fpga.v
+# Run from 2.Sequential (the parent of yosys/).
+read_verilog -sv sequential_matrix4_fpga.v
 hierarchy -check -top sequential_matrix4_fpga
 synth -top sequential_matrix4_fpga -noabc
 check

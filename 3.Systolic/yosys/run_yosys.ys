@@ -1,6 +1,6 @@
-# Run from the Stage5 package root:
+# Run from 3.Systolic (the parent of yosys/).
 # yosys -l yosys/synthesis.log -s yosys/run_yosys.ys
-read_verilog -sv rtl/systolic_accelerator4_fpga.v
+read_verilog -sv systolic_accelerator4_fpga.v
 hierarchy -check -top systolic_accelerator4_fpga
 synth -top systolic_accelerator4_fpga -noabc
 check

@@ -12,7 +12,7 @@ These notes describe the actual iterations reported by Quartus Prime Lite 25.1 f
 
 The original worst path ran from a PE accumulator register through the indexed result selector to the read_data output. Registering the readback cut this problem mostly but added one read cycle. The new worst path began at the controller step register and ended at a PE accumulator. Registering the scheduled operands ahead of each compute step (including stalls) fixed that internal path. The final restricted Fmax was 105.81 MHz, with +0.384 ns hold slack and zero total negative setup slack.
 
-[Original failure](../3.EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Original_critical_path.png) · [Registered-readback critical path](../3.EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Registered_Readback_critical_path.png) · [Final passing setup](../3.EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Pipelined_Inputs_setup_pass.png)
+[Original failure](Systolic/Systolic_Original_critical_path.png) · [Registered-readback critical path](Systolic/Systolic_Registered_Readback_critical_path.png) · [Final passing setup](Systolic/Systolic_Pipelined_Inputs_setup_pass.png)
 
 ## Sequential Matrix Multiplier
 
@@ -24,8 +24,20 @@ The original worst path ran from a PE accumulator register through the indexed r
 
 The initial worst path ran from inferred result RAM to the external read_data pin. An extra readback register improved that path, but the next worst path involved the A-matrix RAM feeding the arithmetic and result-memory write circuitry. Registering prefetched A/B operands before multiplication separated those operations across cycles, preserving 64 active compute cycles. The final restricted Fmax was 103.87 MHz, with +0.384 ns hold slack and zero total negative setup slack.
 
-[Original failure](../3.EDA_Simulation_Evidence/Sequential_Multiplier_Timing_Evidence/Sequential_Original_critical_path.png) · [Registered-readback critical path](../3.EDA_Simulation_Evidence/Sequential_Multiplier_Timing_Evidence/Sequential_Registered_Readback_critical_path.png) · [Final passing setup](../3.EDA_Simulation_Evidence/Sequential_Multiplier_Timing_Evidence/Sequential_Prefetched_Operands_setup_pass.png)
+[Original failure](Sequential/Sequential_Original_critical_path.png) · [Registered-readback critical path](Sequential/Sequential_Registered_Readback_critical_path.png) · [Final passing setup](Sequential/Sequential_Prefetched_Operands_setup_pass.png)
 
 ## Outcome
 
 Both versions passed their directed tests and met 100 MHz setup and hold requirements in the analyzed slow 1200 mV / 85°C corner. The systolic design needs more multipliers but uses fewer active compute cycles. Neither implementation has undergone physical board testing or full multi-corner signoff; the external timing constraints are illustrative rather than board measurements.
+
+
+## Supporting evidence
+
+[Final metrics](final_metrics.csv) · [Sequential screenshots](Sequential/) · [Systolic screenshots](Systolic/)
+
+Each folder includes VCS simulation results, Yosys cell statistics and Quartus timing screenshots from successive revisions. Full VCS and Yosys logs and Quartus build databases are unavailable.
+
+| Final version | VCS | Yosys | Quartus |
+| --- | --- | --- | --- |
+| Sequential | [Tests](Sequential/Sequential_Prefetched_Operands_vcs_pass.png) | [Cells](Sequential/Sequential_Prefetched_Operands_cell_statistics.png) | [Resources](Sequential/Sequential_Prefetched_Operands_quartus_resources.png) · [Fmax](Sequential/Sequential_Prefetched_Operands_restricted_fmax.png) · [Hold](Sequential/Sequential_Prefetched_Operands_hold_pass.png) |
+| Systolic | [Tests](Systolic/Systolic_Pipelined_Inputs_vcs_pass.png) | [Cells](Systolic/Systolic_Pipelined_Inputs_cell_statistics.png) | [Resources](Systolic/Systolic_Pipelined_Inputs_quartus_resources.png) · [Fmax](Systolic/Systolic_Pipelined_Inputs_restricted_fmax.png) · [Hold](Systolic/Systolic_Pipelined_Inputs_hold_pass.png) |
