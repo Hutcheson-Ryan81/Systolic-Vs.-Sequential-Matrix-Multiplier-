@@ -2,7 +2,7 @@
 
 I built this project to get more experience with RTL design and to compare two approaches to matrix multiplication. I started with a multiply-accumulate (MAC) processing element, connected four into a row, and then built a 4x4 systolic array with 16 processing elements. I added a controller to load the matrices, schedule operands and indicate when computation was finished.
 
-I also built a sequential version that uses one MAC unit to perform the same calculations. Both designs support signed 8-bit inputs and produce signed 32-bit results.
+I also built a sequential version that uses one MAC unit to perform the same calculations. Both designs support signed 8-bit inputs and produce signed 32-bit outputs.
 
 ## Design and testing
 
