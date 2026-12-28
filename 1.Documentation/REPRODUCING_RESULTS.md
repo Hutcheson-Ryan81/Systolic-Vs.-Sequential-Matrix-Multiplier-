@@ -6,6 +6,6 @@ For the final sequential matrix multiplier, use `2.RTL_Designs_and_FPGA_Projects
 
 For Yosys, first run 'yosys -V' and then paste in `yosys -l yosys/synthesis.log -s yosys/run_yosys.ys` from the directory in OSS CAD Suite. Check the `check` and `stat` sections of the synthesis log; Yosys is a synthesis tool, not a simulator.
 
-For Quartus Prime Lite 25.1, open the `.qpf` in the implementation's `quartus/` folder, compile, and inspect the Timing Analyzer setup, hold, and Fmax reports. This project uses the Cyclone IV E EP4CE115F29C7. The `.sdc` files assume a 10 ns clock with example I/O delays, not measured board constraints and there are no board specific pin assignments.
+For Quartus Prime Lite 25.1, open the `.qpf` in the implementation's `quartus/` folder, compile, and inspect the Timing Analyzer setup, hold, and Fmax reports. This project uses the Cyclone IV E EP4CE115F29C7. 
 
 Please see the included screenshots in `3.EDA_Simulation_Evidence` to see the full reported results if needed.
