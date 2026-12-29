@@ -8,9 +8,9 @@ I used Quartus Prime Lite 25.1 with the Cyclone IV E EP4CE115F29C7. For each run
 |---|---|---:|---:|---:|
 | Systolic: original | Original combinational result readback | -2.670 ns | 1,450 | 937 |
 | Systolic: registered readback | Registered result readback | -0.447 ns | 1,440 | 969 |
-| Systolic: pipelined inputs (final) | Registered/pipelined A and B inputs | +0.549 ns | 1,530 | 1,033 |
+| Systolic: pipelined inputs (final) | Loaded the next inputs one clock early | +0.549 ns | 1,530 | 1,033 |
 
-I traced the first delay from an accumulator through the result selector to read_data. Registering the output added a read cycle and brought the setup violation down to 0.447 ns. I then traced the delay from the step counter to the accumulators. I loaded the next inputs one step early and held them steady during stalls. The final restricted Fmax was 105.81 MHz.
+The first delay came from selecting which result to send to `read_data`. Registering the output added a read cycle and brought the setup violation down to 0.447 ns. I then traced the delay from the step counter to the accumulators. I loaded the next inputs one step early and held them steady during stalls. The final restricted Fmax was 105.81 MHz.
 
 [Original failure](Systolic/Systolic_Original_critical_path.png) · [Registered-readback critical path](Systolic/Systolic_Registered_Readback_critical_path.png) · [Final passing setup](Systolic/Systolic_Pipelined_Inputs_setup_pass.png)
 

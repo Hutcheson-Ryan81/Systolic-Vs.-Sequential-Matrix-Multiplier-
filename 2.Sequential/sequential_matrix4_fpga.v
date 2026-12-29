@@ -1,8 +1,4 @@
-// Stage 6C: operand-prefetched single-MAC sequential baseline for the 4x4 systolic array.
-// Verilog-2005 compatible. Same external interface / data widths as Stage 5C.
-// One multiply-accumulate operation per active COMPUTE clock.
-// Prefetch A/B operands one active step ahead to remove RAM->MAC->acc path.
-// 16 outputs * 4 products/output = 64 active compute cycles.
+// One MAC computes four terms for each of the 16 outputs.
 module sequential_matrix4_fpga #(
     parameter DATA_WIDTH = 8,
     parameter ACC_WIDTH = 32
@@ -35,13 +31,12 @@ module sequential_matrix4_fpga #(
     reg [1:0] k;                // Which dot-product term, 0...3
     reg signed [ACC_WIDTH-1:0] acc;
 
-    // For output C[row,col], multiply A[row,k] with B[k,col].
-    // Prefetch A/B ahead of MAC. CLEAR preloads product (out_index=0,k=0).
-    // Each unstalled COMPUTE edge consumes current operands and prefetches
-    // the next term; both operands and indices hold on stall.
+    // CLEAR loads the first pair. On each active cycle the MAC uses
+    // A[row,k] and B[k,col] while the next pair loads.
     reg signed [DATA_WIDTH-1:0] a_operand;
     reg signed [DATA_WIDTH-1:0] b_operand;
 
+    // After term 3, k wraps to 0 and we move to the next output.
     wire [3:0] next_out_index = out_index + ((k == 2'd3) ? 4'd1 : 4'd0);
     wire [1:0] next_k = k + 2'd1;
     wire [3:0] next_a_address = {next_out_index[3:2], next_k};
