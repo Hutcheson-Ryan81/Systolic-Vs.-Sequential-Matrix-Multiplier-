@@ -1,6 +1,6 @@
 # EDA Simulation, Synthesis, and FPGA Timing Evidence
 
-These PNG files are **copies of screenshots submitted during development**, not generated timing reports. The project uses the numbers visible in those screenshots, and the original full Quartus compilation database and full VCS/Yosys log files are not part of this package.
+These PNG files are **screenshots taken during development**
 
 ## VCS functional simulation
 
@@ -39,5 +39,3 @@ The screenshots show earlier runs. The current testbenches print `[TB] ALL TESTS
 ## Yosys synthesis screenshots
 - `Yosys_Synthesis_Evidence/` — portions of generic cell statistics displayed during synthesis (20,582 parallel and 3,996 sequential)
 
-## Evidence scope
-The source packages and submitted screenshots are included. Full raw VCS stdout logs, complete Yosys `synthesis.log` outputs, exported Quartus Timing Analyzer reports, and physical board measurements are not part of this portfolio.
