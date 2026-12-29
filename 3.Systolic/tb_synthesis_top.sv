@@ -174,7 +174,7 @@ module tb_synthesis_top;
 
         load_both();
         run_operation("reloaded after reset", -1);
-        $display("[TB] ALL PIPELINED-INPUT SYNTHESIS-TOP TESTS PASSED");
+        $display("[TB] ALL TESTS PASSED");
         $finish;
     end
 endmodule

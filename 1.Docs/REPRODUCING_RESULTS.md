@@ -4,12 +4,12 @@ I used the same procedure for [the sequential multiplier](../2.Sequential/) and 
 
 ## Functional simulation
 
-The screenshots show my original VCS runs. After cleanup, the original and revised testbenches produced the same test output in Verilator 5.054.
+The screenshots show my original VCS runs. The final success message has since been shortened.
 
 In EDA Playground, select SystemVerilog and Synopsys VCS. Paste the .v file into Design and the .sv file into Testbench. Run and check the final message.
 
-- Sequential — `[TB] ALL PREFETCHED-OPERAND SEQUENTIAL TESTS PASSED`
-- Systolic — `[TB] ALL PIPELINED-INPUT SYNTHESIS-TOP TESTS PASSED`
+- Sequential — `[TB] ALL TESTS PASSED`
+- Systolic — `[TB] ALL TESTS PASSED`
 
 ## Synthesis
 
