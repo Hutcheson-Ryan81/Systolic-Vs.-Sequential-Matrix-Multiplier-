@@ -52,7 +52,3 @@ See the [timing debugging notes](1.Documentation/TIMING_DEBUGGING.md) and the [t
 - [Systolic setup timing pass](3.EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Pipelined_Inputs_setup_pass.png) and [sequential setup pass](3.EDA_Simulation_Evidence/Sequential_Multiplier_Timing_Evidence/Sequential_Prefetched_Operands_setup_pass.png)
 
 The source and timing results here represent simulation, synthesis, and post-fit static timing analysis. I have not tested either design on a physical FPGA board.
-
-## Technology and AI use
-
-I worked with the RTL and personally ran and checked the VCS simulations, Yosys synthesis, Quartus compilations, and timing reports. AI assisted with some code examples, debugging suggestions, and preparing the final documentation. I reviewed the results and carried out the reported tool runs myself.
