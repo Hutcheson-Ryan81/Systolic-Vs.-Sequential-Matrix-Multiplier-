@@ -4,6 +4,8 @@ I built two 4×4 matrix multipliers to see how much time I could save with 16 mu
 
 [Technical report](1.Docs/Matrix_Accelerator_Technical_Report.pdf) · [Project reflection](1.Docs/Project_Overview_and_Reflection.pdf) · [Run the designs](1.Docs/REPRODUCING_RESULTS.md) · [Timing fixes and screenshots](4.Results/README.md)
 
+Both testbenches print `[TB] ALL TESTS PASSED` on success. The screenshots show the original VCS messages.
+
 ## Compare the designs
 
 | Design | Data flow | Source | VCS results | Quartus setup |

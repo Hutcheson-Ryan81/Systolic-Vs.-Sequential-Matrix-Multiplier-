@@ -1,5 +1,4 @@
-# Run from 3.Systolic (the parent of yosys/).
-# yosys -l yosys/synthesis.log -s yosys/run_yosys.ys
+# Run from the design directory containing the yosys folder.
 read_verilog -sv systolic_accelerator4_fpga.v
 hierarchy -check -top systolic_accelerator4_fpga
 synth -top systolic_accelerator4_fpga -noabc

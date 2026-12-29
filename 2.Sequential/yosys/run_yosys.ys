@@ -1,4 +1,4 @@
-# Run from 2.Sequential (the parent of yosys/).
+# Run from the design directory containing the yosys folder.
 read_verilog -sv sequential_matrix4_fpga.v
 hierarchy -check -top sequential_matrix4_fpga
 synth -top sequential_matrix4_fpga -noabc

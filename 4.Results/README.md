@@ -35,6 +35,8 @@ Both final designs met setup and hold at the slow 1,200 mV, 85°C corner, with +
 
 [Final metrics](final_metrics.csv) · [Sequential screenshots](Sequential/) · [Systolic screenshots](Systolic/)
 
+The original screenshots show the success messages used at the time. Both current testbenches print `[TB] ALL TESTS PASSED`.
+
 Each folder includes VCS simulation results, Yosys cell statistics and Quartus timing screenshots from successive revisions. Full VCS and Yosys logs and Quartus build databases are unavailable.
 
 | Final version | VCS | Yosys | Quartus |
