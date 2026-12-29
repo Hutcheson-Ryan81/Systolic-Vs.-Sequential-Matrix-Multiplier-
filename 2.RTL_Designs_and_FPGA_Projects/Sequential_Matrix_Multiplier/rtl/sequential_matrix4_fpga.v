@@ -1,8 +1,4 @@
-// Stage 6C: operand-prefetched single-MAC sequential baseline for the 4x4 systolic array.
-// Verilog-2005 compatible. Same external interface / data widths as Stage 5C.
-// One multiply-accumulate operation per active COMPUTE clock.
-// Prefetch A/B operands one active step ahead to remove RAM->MAC->acc path.
-// 16 outputs * 4 products/output = 64 active compute cycles.
+
 module sequential_matrix4_fpga #(
     parameter DATA_WIDTH = 8,
     parameter ACC_WIDTH = 32
@@ -35,10 +31,8 @@ module sequential_matrix4_fpga #(
     reg [1:0] k;                // Which dot-product term, 0...3
     reg signed [ACC_WIDTH-1:0] acc;
 
-    // For output C[row,col], multiply A[row,k] with B[k,col].
     // Prefetch A/B ahead of MAC. CLEAR preloads product (out_index=0,k=0).
-    // Each unstalled COMPUTE edge consumes current operands and prefetches
-    // the next term; both operands and indices hold on stall.
+    // Each unstalled COMPUTE edge consumes current operands and prefetches the next term.
     reg signed [DATA_WIDTH-1:0] a_operand;
     reg signed [DATA_WIDTH-1:0] b_operand;
 
@@ -52,7 +46,7 @@ module sequential_matrix4_fpga #(
     assign busy = (state == CLEAR) || (state == COMPUTE);
     assign done = (state == FINISHED);
 
-    // Two-stage result readback. Results valid only after done.
+    // Two-stage result readback.
     reg signed [ACC_WIDTH-1:0] read_stage;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -74,7 +68,7 @@ module sequential_matrix4_fpga #(
             b_operand <= {DATA_WIDTH{1'b0}};
             a_written <= 16'd0;
             b_written <= 16'd0;
-            // Arrays intentionally not reset. Written masks guard start.
+            // Arrays intentionally not reset.
         end else begin
             case (state)
                 IDLE, FINISHED: begin
