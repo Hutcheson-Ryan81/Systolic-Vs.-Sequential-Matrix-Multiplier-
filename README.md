@@ -14,7 +14,3 @@ I built two 4×4 matrix multipliers to see how much time I could save with 16 mu
 Both designs passed simulation but missed 100 MHz in Quartus. The first delay came from reading out a result I had already calculated. Registering the output helped. To meet timing, I also had to load the next inputs one clock early.
 
 I used example I/O delays for the Cyclone IV E in Quartus Prime Lite. The [full comparison](4.Results/final_metrics.csv) shows how much hardware each design used. I haven't tested either design on a board.
-
-## Tools and assistance
-
-I ran the VCS simulations, Yosys synthesis and Quartus timing analysis. I used AI for code examples, debugging, testbench cleanup and help writing and formatting the reports.
