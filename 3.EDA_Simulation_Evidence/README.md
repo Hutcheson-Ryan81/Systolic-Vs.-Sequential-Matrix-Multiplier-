@@ -1,6 +1,6 @@
 # EDA Simulation, Synthesis, and FPGA Timing Evidence
 
-These PNG files are **screenshots taken during development**
+These PNG files are screenshots taken during development
 
 ## VCS functional simulation
 
