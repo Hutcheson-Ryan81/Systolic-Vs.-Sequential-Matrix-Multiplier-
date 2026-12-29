@@ -10,7 +10,7 @@ These notes describe the actual iterations reported by Quartus Prime Lite 25.1 f
 | Systolic: registered readback | Registered result readback | -0.447 ns | 1,440 | 969 |
 | Systolic: pipelined inputs (final) | Registered/pipelined A and B inputs | +0.549 ns | 1,530 | 1,033 |
 
-The original worst path ran from a PE accumulator register through the indexed result selector to the read_data output. Registering the readback cut this problem mostly but added one read cycle. The new worst path began at the controller step register and ended at a PE accumulator. Registering the scheduled operands ahead of each compute step (including stalls) fixed that internal path. The final restricted Fmax was 105.81 MHz, with +0.384 ns hold slack and zero total negative setup slack.
+The original worst path ran from a PE accumulator register through the indexed result selector to the read_data output. Registering the readback cut this problem mostly but added one read cycle. The new worst path began at the controller step register and ended at a PE accumulator. I loaded each pair of inputs one active cycle early and held them steady during stalls. The final restricted Fmax was 105.81 MHz, with +0.384 ns hold slack and zero total negative setup slack.
 
 [Original failure](../3.EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Original_critical_path.png) · [Registered-readback critical path](../3.EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Registered_Readback_critical_path.png) · [Final passing setup](../3.EDA_Simulation_Evidence/Systolic_Array_Timing_Evidence/Systolic_Pipelined_Inputs_setup_pass.png)
 
@@ -28,4 +28,4 @@ The initial worst path ran from inferred result RAM to the external read_data pi
 
 ## Outcome
 
-Both versions passed their tests and met the 100 MHz setup and hold requirements in the slow 1200 mV / 85°C simulation. The systolic design needs more multipliers but uses fewer compute cycles. 
+Both versions passed their tests and met the 100 MHz setup and hold requirements in the slow 1200 mV / 85°C timing model. The systolic design needs more multipliers but uses fewer compute cycles.

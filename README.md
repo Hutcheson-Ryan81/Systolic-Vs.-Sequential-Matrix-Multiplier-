@@ -8,7 +8,7 @@ I also built a sequential version that uses one MAC unit to perform the same cal
 
 The systolic design passes A values across the rows and B values down the columns. Each PE accumulates its own output. The sequential design works through the 64 products one at a time, reusing the same multiplier and accumulator.
 
-I checked the results using SystemVerilog testbenches in EDA Playground with Synopsys VCS. The tests compared all 16 outputs against a software calculation and included signed values, random matrices, stalls, and resets. The final versions passed these tests.
+I checked the results using SystemVerilog testbenches in EDA Playground with Synopsys VCS. Both testbenches checked all 16 outputs against a software calculation and covered signed inputs, stalls and resets. The sequential testbench also ran five random matrix pairs with a fixed seed. Both end with `[TB] ALL TESTS PASSED` when all checks pass.
 
 I synthesized both designs with Yosys and Quartus Prime Lite 25.1 for a Cyclone IV E FPGA.
 
@@ -28,7 +28,7 @@ The final Quartus results below use the same 100 MHz clock constraint and exampl
 | Worst setup slack | +0.549 ns | +0.373 ns |
 | Worst hold slack (slow 85°C) | +0.384 ns | +0.384 ns |
 
-At an equal 100 MHz clock, this works out to 100 ns of active compute time for the systolic array and 640 ns for the sequential unit. The systolic version uses 6.4 times fewer compute cycles, but needs more hardware. These figures exclude input loading and output readback, so they are not measured end-to-end throughput or physical board timings.
+At an equal 100 MHz clock, this works out to 100 ns of active compute time for the systolic array and 640 ns for the sequential unit. The array saves 54 active cycles at the cost of extra hardware. These figures exclude loading, clearing, stalls and readback, so they are not measured end-to-end throughput or physical board timings.
 
 ## Timing problems and changes
 

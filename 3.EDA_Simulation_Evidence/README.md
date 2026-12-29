@@ -3,6 +3,8 @@
 These PNG files are **copies of screenshots submitted during development**, not generated timing reports. The project uses the numbers visible in those screenshots, and the original full Quartus compilation database and full VCS/Yosys log files are not part of this package.
 
 ## VCS functional simulation
+
+The screenshots show earlier runs. The current testbenches print `[TB] ALL TESTS PASSED` after all checks pass.
 - `VCS_Simulation_Evidence/Systolic_Controller_13_matrix_tests.png` — controller-driven 4x4 accelerator, 13 matrix test groups and control checks passed
 - `VCS_Simulation_Evidence/Systolic_Registered_Readback_vcs_pass.png` — registered readback tests passed
 - `VCS_Simulation_Evidence/Systolic_Pipelined_Inputs_vcs_pass.png` — final pipelined-input parallel RTL passed

@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// Self-checking Stage 6C sequential regression (prefetched operands + two-stage readback).
+// Check all 16 results and allow two clocks for each read.
 module tb_sequential_matrix4_fpga;
     logic clk = 0;
     always #5 clk = ~clk;
@@ -43,8 +43,8 @@ module tb_sequential_matrix4_fpga;
     task automatic load_both;
         integer idx;
         begin
-            for (idx=0; idx<16; idx=idx+1) write_one(0, idx, a[idx]);
-            for (idx=0; idx<16; idx=idx+1) write_one(1, idx, b[idx]);
+            for (idx = 0; idx < 16; idx++) write_one(0, idx, a[idx]);
+            for (idx = 0; idx < 16; idx++) write_one(1, idx, b[idx]);
         end
     endtask
 
@@ -60,10 +60,10 @@ module tb_sequential_matrix4_fpga;
     task automatic software_matmul;
         integer row, col, j;
         begin
-            for (row=0; row<4; row=row+1)
-                for (col=0; col<4; col=col+1) begin
+            for (row = 0; row < 4; row++)
+                for (col = 0; col < 4; col++) begin
                     expected[4*row+col] = 0;
-                    for (j=0; j<4; j=j+1)
+                    for (j = 0; j < 4; j++)
                         expected[4*row+col] = expected[4*row+col]
                             + a[4*row+j] * b[4*j+col];
                 end
@@ -89,7 +89,7 @@ module tb_sequential_matrix4_fpga;
             software_matmul();
             if (!done || busy)
                 $fatal(1, "%s: expected done=1 and busy=0", label);
-            for (idx=0; idx<16; idx=idx+1) begin
+            for (idx = 0; idx < 16; idx++) begin
                 @(negedge clk);
                 before_edge = read_data;
                 read_index = idx;
@@ -116,7 +116,7 @@ module tb_sequential_matrix4_fpga;
             while (active < 64) begin
                 if (active == inject_stall_at) begin
                     @(negedge clk); stall = 1;
-                    for (st=0; st<3; st=st+1) begin
+                    for (st = 0; st < 3; st++) begin
                         @(posedge clk); #1;
                         if (!busy || done)
                             $fatal(1, "%s: changed state while stalled", label);
@@ -139,19 +139,19 @@ module tb_sequential_matrix4_fpga;
         @(negedge clk); rst_n = 1;
         try_start_before_ready();
 
-        for (i=0; i<16; i=i+1) begin
+        for (i = 0; i < 16; i++) begin
             a[i] = i+1;
             b[i] = i+1;
         end
-        for (i=0; i<16; i=i+1) write_one(0, i, a[i]);
+        for (i = 0; i < 16; i++) write_one(0, i, a[i]);
         try_start_before_ready();
-        for (i=0; i<16; i=i+1) write_one(1, i, b[i]);
+        for (i = 0; i < 16; i++) write_one(1, i, b[i]);
         run_test("positive matrices", -1);
         run_test("stall at first product", 0);
         run_test("stall at final product of first output", 3);
         run_test("stall at last product", 63);
 
-        for (i=0; i<16; i=i+1) begin
+        for (i = 0; i < 16; i++) begin
             a[i] = (i%7)-3;
             b[i] = 4-(i%9);
         end
@@ -168,9 +168,10 @@ module tb_sequential_matrix4_fpga;
         load_both();
         run_test("after mid-compute reset", -1);
 
+        // Repeat the same five matrix pairs on each run.
         seed = 32'h13579bdf;
-        for (n=0; n<5; n=n+1) begin
-            for (i=0; i<16; i=i+1) begin
+        for (n = 0; n < 5; n++) begin
+            for (i = 0; i < 16; i++) begin
                 seed = seed * 1664525 + 1013904223;
                 a[i] = (seed[7:0] % 17) - 8;
                 seed = seed * 1664525 + 1013904223;

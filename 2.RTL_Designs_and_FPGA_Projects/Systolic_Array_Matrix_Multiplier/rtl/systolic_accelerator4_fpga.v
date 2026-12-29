@@ -1,3 +1,4 @@
+// Each cell keeps one result and passes A to the right and B down.
 
 module systolic_pe_synth #(
     parameter DATA_WIDTH = 8,
@@ -45,7 +46,8 @@ module systolic_array4_flat #(
     input [4*DATA_WIDTH-1:0] b_top_flat,
     output [16*ACC_WIDTH-1:0] c_flat
 );
-    // a_link and b_link has four rows of five nodes,
+    // a_link has four rows of five nodes, including unused right-edge outputs.
+    // b_link has five rows of four nodes, including unused bottom-edge outputs.
     wire signed [DATA_WIDTH-1:0] a_link [0:19];
     wire signed [DATA_WIDTH-1:0] b_link [0:19];
 
@@ -111,15 +113,16 @@ module systolic_accelerator4_fpga #(
     assign busy = (state == CLEAR) || (state == COMPUTE);
     assign done = (state == FINISHED);
 
-    // register the selected result on each rising clock edge.
-     always @(posedge clk or negedge rst_n) begin
+    // Set read_index before the rising edge and read the result after it.
+    always @(posedge clk or negedge rst_n) begin
         if (!rst_n)
             read_data <= {ACC_WIDTH{1'b0}};
         else
             read_data <= results_flat[read_index*ACC_WIDTH +: ACC_WIDTH];
     end
 
-    // Input pipeline 
+    // CLEAR loads step 0. Each row and column starts one cycle after
+    // the previous one so matching operands reach each cell together.
     reg [3:0] feed_step;
     reg [4*DATA_WIDTH-1:0] scheduled_a;
     reg [4*DATA_WIDTH-1:0] scheduled_b;
@@ -144,6 +147,7 @@ module systolic_accelerator4_fpga #(
         end
     end
 
+    // Hold the inputs during a stall so the array resumes on the same step.
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             a_left_flat <= {4*DATA_WIDTH{1'b0}};
@@ -160,7 +164,8 @@ module systolic_accelerator4_fpga #(
             step <= 0;
             a_written <= 0;
             b_written <= 0;
-            // Matrix storage is intentionally not reset
+            // Matrix storage is intentionally not reset. The written masks
+            // guarantee that both matrices are initialized before start.
         end else begin
             case (state)
                 IDLE, FINISHED: begin

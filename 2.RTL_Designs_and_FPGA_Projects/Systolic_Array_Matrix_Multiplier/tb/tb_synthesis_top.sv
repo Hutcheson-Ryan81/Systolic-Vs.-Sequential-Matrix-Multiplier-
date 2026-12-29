@@ -1,6 +1,5 @@
 `timescale 1ns/1ps
-// Stage 5C regression for registered input scheduling and synchronous readback.
-// Run this in EDA Playground with rtl/systolic_accelerator4_fpga.v as Design.
+// Check all 16 results and allow one clock for each read.
 module tb_synthesis_top;
     logic clk = 0;
     always #5 clk = ~clk; // 10 ns period in simulation
@@ -43,18 +42,18 @@ module tb_synthesis_top;
     task automatic load_both;
         integer n;
         begin
-            for (n=0; n<16; n=n+1) load_one(0, n, a[n]);
-            for (n=0; n<16; n=n+1) load_one(1, n, b[n]);
+            for (n = 0; n < 16; n++) load_one(0, n, a[n]);
+            for (n = 0; n < 16; n++) load_one(1, n, b[n]);
         end
     endtask
 
     task automatic compute_expected;
         integer r, col, t;
         begin
-            for (r=0; r<4; r=r+1)
-                for (col=0; col<4; col=col+1) begin
+            for (r = 0; r < 4; r++)
+                for (col = 0; col < 4; col++) begin
                     expected[4*r+col] = 0;
-                    for (t=0; t<4; t=t+1)
+                    for (t = 0; t < 4; t++)
                         expected[4*r+col] = expected[4*r+col] +
                             a[4*r+t] * b[4*t+col];
                 end
@@ -84,11 +83,11 @@ module tb_synthesis_top;
             compute_expected();
             if (!done || busy)
                 $fatal(1, "%s: expected done=1, busy=0", label);
-            for (addr=0; addr<16; addr=addr+1) begin
+            for (addr = 0; addr < 16; addr++) begin
                 @(negedge clk);
                 previous_data = read_data;
                 read_index = addr;
-                #1; // A synchronous read must NOT change until posedge.
+                #1; // Changing the address alone should leave read_data unchanged.
                 if (read_data !== previous_data)
                     $fatal(1, "%s: read_data changed before a clock edge", label);
                 @(posedge clk);
@@ -117,7 +116,7 @@ module tb_synthesis_top;
                     held_result = read_data;
                     if (!busy || done)
                         $fatal(1, "%s: stall changed busy/done", label);
-                    for (pause_count=0; pause_count<2; pause_count=pause_count+1) begin
+                    for (pause_count = 0; pause_count < 2; pause_count++) begin
                         @(posedge clk);
                         #1;
                         if (!busy || done || read_data !== held_result)
@@ -146,15 +145,14 @@ module tb_synthesis_top;
         if (busy || done) $fatal(1, "Start accepted with unloaded matrices");
         $display("[PASS] Cannot start before loading both matrices");
 
-        for (i=0; i<16; i=i+1) begin
+        for (i = 0; i < 16; i++) begin
             a[i] = i+1;
             b[i] = i+1;
         end
         load_both();
         run_operation("positive matrices", -1);
 
-        // Second operation with signed inputs. Reuses the same hardware.
-        for (i=0; i<16; i=i+1) begin
+        for (i = 0; i < 16; i++) begin
             a[i] = (i%7)-3;
             b[i] = 4-(i%9);
         end
