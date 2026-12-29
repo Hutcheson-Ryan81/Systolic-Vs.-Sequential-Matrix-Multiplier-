@@ -1,6 +1,6 @@
 # EDA Simulation, Synthesis, and FPGA Timing Evidence
 
-These PNG files are **copies of screenshots submitted during development**, not generated timing reports. The project uses the numbers visible in those screenshots; the original full Quartus compilation database and full VCS/Yosys log files are not part of this package.
+These PNG files are **copies of screenshots submitted during development**, not generated timing reports. The project uses the numbers visible in those screenshots, and the original full Quartus compilation database and full VCS/Yosys log files are not part of this package.
 
 ## VCS functional simulation
 - `VCS_Simulation_Evidence/Systolic_Controller_13_matrix_tests.png` — controller-driven 4x4 accelerator, 13 matrix test groups and control checks passed
@@ -35,7 +35,7 @@ These PNG files are **copies of screenshots submitted during development**, not 
 - `Sequential_Multiplier_Timing_Evidence/Sequential_Prefetched_Operands_critical_path.png` — controller `state.COMPUTE` to `busy`
 
 ## Yosys synthesis screenshots
-- `Yosys_Synthesis_Evidence/` — portions of generic cell statistics displayed during synthesis (20,582 parallel; 3,996 sequential)
+- `Yosys_Synthesis_Evidence/` — portions of generic cell statistics displayed during synthesis (20,582 parallel and 3,996 sequential)
 
 ## Evidence scope
 The source packages and submitted screenshots are included. Full raw VCS stdout logs, complete Yosys `synthesis.log` outputs, exported Quartus Timing Analyzer reports, and physical board measurements are not part of this portfolio.

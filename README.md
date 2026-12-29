@@ -28,7 +28,7 @@ The final Quartus results below use the same 100 MHz clock constraint and exampl
 | Worst setup slack | +0.549 ns | +0.373 ns |
 | Worst hold slack (slow 85°C) | +0.384 ns | +0.384 ns |
 
-At an equal 100 MHz clock, this works out to 100 ns of active compute time for the systolic array and 640 ns for the sequential unit. The systolic version uses 6.4 times fewer compute cycles, but needs more hardware. These figures exclude input loading and output readback; they are not measured end-to-end throughput or physical board timings.
+At an equal 100 MHz clock, this works out to 100 ns of active compute time for the systolic array and 640 ns for the sequential unit. The systolic version uses 6.4 times fewer compute cycles, but needs more hardware. These figures exclude input loading and output readback, so they are not measured end-to-end throughput or physical board timings.
 
 ## Timing problems and changes
 
