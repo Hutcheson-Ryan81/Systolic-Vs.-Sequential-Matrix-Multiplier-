@@ -179,7 +179,7 @@ module tb_sequential_matrix4_fpga;
             load_both();
             run_test($sformatf("random_%0d", n), -1);
         end
-        $display("[TB] ALL PREFETCHED-OPERAND SEQUENTIAL TESTS PASSED");
+        $display("[TB] ALL TESTS PASSED");
         $finish;
     end
 endmodule
