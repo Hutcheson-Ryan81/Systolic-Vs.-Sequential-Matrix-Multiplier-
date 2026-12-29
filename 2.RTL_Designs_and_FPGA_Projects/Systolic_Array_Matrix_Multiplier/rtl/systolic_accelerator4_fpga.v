@@ -1,8 +1,3 @@
-// Stage 5C: pipelined-input, synthesis-friendly Verilog-2005 accelerator.
-// Same 4x4 output-stationary array, 8-bit signed operands, 32-bit accumulators.
-// Stage 5B registered output readback. Stage 5C additionally registers
-// the matrix operands one cycle ahead, splitting the controller-step -> MAC path.
-// Top-level module for both Yosys and Quartus: systolic_accelerator4_fpga
 
 module systolic_pe_synth #(
     parameter DATA_WIDTH = 8,
@@ -50,8 +45,7 @@ module systolic_array4_flat #(
     input [4*DATA_WIDTH-1:0] b_top_flat,
     output [16*ACC_WIDTH-1:0] c_flat
 );
-    // a_link has four rows of five nodes, including unused right-edge outputs.
-    // b_link has five rows of four nodes, including unused bottom-edge outputs.
+    // a_link and b_link has four rows of five nodes,
     wire signed [DATA_WIDTH-1:0] a_link [0:19];
     wire signed [DATA_WIDTH-1:0] b_link [0:19];
 
@@ -117,26 +111,15 @@ module systolic_accelerator4_fpga #(
     assign busy = (state == CLEAR) || (state == COMPUTE);
     assign done = (state == FINISHED);
 
-    // Stage 5B: register the selected result on each rising clock edge.
-    // External read contract: set read_index before a rising clk edge, then
-    // sample read_data after that edge. The selected output does not change
-    // combinationally when read_index changes between clock edges.
-    // The PE accumulator registers remain unchanged; readback is one cycle.
-    always @(posedge clk or negedge rst_n) begin
+    // register the selected result on each rising clock edge.
+     always @(posedge clk or negedge rst_n) begin
         if (!rst_n)
             read_data <= {ACC_WIDTH{1'b0}};
         else
             read_data <= results_flat[read_index*ACC_WIDTH +: ACC_WIDTH];
     end
 
-    // Input-pipeline stage: precompute the next set of operands and register
-    // them on the preceding edge. CLEAR has a spare cycle, so it prepares
-    // step 0. COMPUTE consumes the registered operands for the current step
-    // and, on the same edge, preloads those for the following step.
-    //
-    // Important: while stalled, BOTH the step counter and the input registers
-    // hold. The PE enable is also low, so the array resumes without skipping
-    // any multiply-accumulate operations.
+    // Input pipeline 
     reg [3:0] feed_step;
     reg [4*DATA_WIDTH-1:0] scheduled_a;
     reg [4*DATA_WIDTH-1:0] scheduled_b;
@@ -161,8 +144,6 @@ module systolic_accelerator4_fpga #(
         end
     end
 
-    // These are the registered input operands used by the original array.
-    // Do not reset matrix storage; the load masks still enforce valid data.
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             a_left_flat <= {4*DATA_WIDTH{1'b0}};
@@ -179,8 +160,7 @@ module systolic_accelerator4_fpga #(
             step <= 0;
             a_written <= 0;
             b_written <= 0;
-            // Matrix storage is intentionally not reset. The written masks
-            // guarantee that both matrices are initialized before start.
+            // Matrix storage is intentionally not reset
         end else begin
             case (state)
                 IDLE, FINISHED: begin
