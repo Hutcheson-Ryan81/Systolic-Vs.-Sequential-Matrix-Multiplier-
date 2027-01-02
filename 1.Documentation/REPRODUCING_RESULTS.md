@@ -1,6 +1,6 @@
 # Reproducing the tests
 
-For the final systolic-array design, use the RTL in `2.RTL_Designs_and_FPGA_Projects/Systolic_Array_Matrix_Multiplier/rtl/` and testbench in `2.RTL_Designs_and_FPGA_Projects/Systolic_Array_Matrix_Multiplier/tb/`. In EDA Playground select SystemVerilog and Synopsys VCS for language and simulator, then save and press 'Run'. The successful final testbench message is `[TB] ALL TESTS PASSED`.
+For the final systolic array design, use the RTL in `2.RTL_Designs_and_FPGA_Projects/Systolic_Array_Matrix_Multiplier/rtl/` and testbench in `2.RTL_Designs_and_FPGA_Projects/Systolic_Array_Matrix_Multiplier/tb/`. In EDA Playground select SystemVerilog and Synopsys VCS for language and simulator, then save and press 'Run'. The successful final testbench message is `[TB] ALL TESTS PASSED`.
 
 For the final sequential matrix multiplier, use `2.RTL_Designs_and_FPGA_Projects/Sequential_Matrix_Multiplier/rtl/` and `2.RTL_Designs_and_FPGA_Projects/Sequential_Matrix_Multiplier/tb/` with the same simulator and language. The successful final testbench message is `[TB] ALL TESTS PASSED`.
 

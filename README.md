@@ -36,7 +36,7 @@ Both initial versions passed simulation but failed the 100 MHz setup requirement
 
 For the parallel design, the original worst-case setup slack was -2.670 ns. The slow path went from a PE accumulator through the result selector to an external output. Registering the result output improved slack to -0.447 ns. The new critical path then ran from the controller's step counter into a PE accumulator. By registering the A and B inputs one step ahead, I got the final setup slack to +0.549 ns.
 
-For the sequential design, setup slack started at -3.923 ns. Its result-memory read path was too slow. Adding a readback stage improved it to -3.135 ns, but then the path from input memory to the computation became critical. Prefetching A and B into registers before the MAC brought the final slack to +0.373 ns.
+For the sequential design, setup slack started at -3.923 ns. Its result memory read path was too slow. Adding a readback stage improved it to -3.135 ns, but then the path from input memory to the computation became critical. Prefetching A and B into registers before the MAC brought the final slack to +0.373 ns.
 
 Both designs passed simulation. I learned how much register placement and memory mapping affect the clock speed I could reach.
 
