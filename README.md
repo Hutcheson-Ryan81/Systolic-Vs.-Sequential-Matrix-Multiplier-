@@ -38,7 +38,7 @@ For the parallel design, the original worst-case setup slack was -2.670 ns. The 
 
 For the sequential design, setup slack started at -3.923 ns. Its result-memory read path was too slow. Adding a readback stage improved it to -3.135 ns, but then the path from input memory to the computation became critical. Prefetching A and B into registers before the MAC brought the final slack to +0.373 ns.
 
-These changes showed me why correct simulation results do not guarantee that a circuit can run at a certain clock speed. Register placement and memory mapping can make a huge difference.
+Both designs passed simulation. I learned how much register placement and memory mapping affect the clock speed I could reach.
 
 See the [timing debugging notes](1.Documentation/TIMING_DEBUGGING.md) and the [timing screenshots](3.EDA_Simulation_Evidence/README.md) for the detailed failures and fixes.
 
